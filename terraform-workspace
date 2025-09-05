@@ -1,0 +1,25 @@
+####create a file prod.tfvars
+resource_group_name="prod-rg-gopal"
+environment = "it"
+business_devision = "hrms"
+vnet_name = "hrms"
+
+ 17 terraform workspace list
+  18 terraform apply --auto-approve
+
+  20 terraform workspace
+  #create a new environment 
+  21 terraform workspace new prod
+  #this command will show you are in which environment 
+  22 terraform workspace list
+  23 terraform apply --var-file=prod.tfvars
+  #once this create go to your storage account check that a prod state file with env created or not 
+
+
+##terraform destroy this will destroy my prod environment 
+terraform destroy --auto-approve
+##lets switch to the default environment 
+terraform workspace list
+terraform workspace select default
+#now if you do terraform destroy it will destry in the default branch
+terraform destroy --auto-approve
