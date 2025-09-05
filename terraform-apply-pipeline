@@ -19,7 +19,7 @@ stages:
               script: 'sudo apt install unzip'
   - stage: tfvalidate
     jobs:
-      - job: validatecode
+      - job: validatingcode
         steps:
           - task: TerraformInstaller@1
             inputs:
@@ -34,4 +34,31 @@ stages:
               backendAzureRmResourceGroupName: 'gopal-rg'
               backendAzureRmStorageAccountName: 'gopalterraformstorage'
               backendAzureRmContainerName: 'tfstate'
-              backendAzureRmKey: 'ado'
+              backendAzureRmKey: 'adostate'
+          - task: TerraformTask@5
+            inputs:
+              provider: 'azurerm'
+              command: 'validate'
+  - stage: tfplan
+    jobs:
+      - job: planning
+        steps:
+          - task: TerraformInstaller@1
+            inputs:
+              terraformVersion: 'latest'
+          - task: TerraformTask@5
+            inputs:
+              provider: 'azurerm'
+              command: 'init'
+              backendAzureRmUseEntraIdForAuthentication: false
+              backendAzureRmUseCliFlagsForAuthentication: true
+              backendServiceArm: 'ado'
+              backendAzureRmResourceGroupName: 'gopal-rg'
+              backendAzureRmStorageAccountName: 'gopalterraformstorage'
+              backendAzureRmContainerName: 'tfstate'
+              backendAzureRmKey: 'adostate'
+          - task: TerraformTask@5
+            inputs:
+              provider: 'azurerm'
+              command: 'plan'
+              environmentServiceNameAzureRM: 'ado'
