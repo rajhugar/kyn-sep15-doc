@@ -62,3 +62,12 @@ stages:
               provider: 'azurerm'
               command: 'plan'
               environmentServiceNameAzureRM: 'ado'
+  - stage: tfapproval
+    jobs:
+      - job: approval
+        pool: server #if you want a stage to be over written 
+        timeoutInMinutes: 2 #this stage will be skip
+        steps:
+          - task: ManualValidation@1
+            inputs:
+              notifyUsers: 'gopal1409@gmail.com'
